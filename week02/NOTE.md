@@ -16,7 +16,9 @@ print(type(of: taroScore))    // Int ではありません
 
 print(type(of: suzukiScore))
 
+
 type(of: 変数) は、その変数が何型なのかを調べる。
+
 
 let scoreOf: [String: Int] = [
     "電子太郎": 82,
@@ -29,18 +31,22 @@ let scoreOf: [String: Int] = [
 let taroScore = scoreOf["電子太郎"]
 let suzukiScore = scoreOf["鈴木"]
 
+
 までの情報から、82・・・などというIntで登録されている部分なので、
 
 値の有無に関わらず、 Optional<Int>と出力される。
 
+
 print(String(describing: taroScore))
 print(String(describing: suzukiScore))
+
 
 String(describing: ...) は、値の状態をそのまま文字列に変換して表示するための記述で
 
 Optional(82)、nil
 
 と表示される。文字列なので、数字ではなく、計算はできない。
+
 
 • type(of:) で見ているのは「型の種類」（どちらも Int という型 ＝ Optional<Int>）
 
