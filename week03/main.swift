@@ -84,3 +84,81 @@ func group(score: Int) -> String {
     return "下位"
 }
 print(group(score: 72))
+
+func describe(name: String) -> String {
+    guard let score = scoreOf[name] else {
+        return "\(name)は名簿にありません"
+    }
+    return "\(name)は \(score) 点です"
+}
+print(describe(name: "山田一郎"))   // 山田一郎は 91 点です
+
+func findScore(name: String) -> Int? {
+    return scoreOf[name]
+}
+
+let guest = "鈴木"
+if let score = findScore(name: guest) {
+    print("\(guest)は \(score) 点です")
+} else {
+    print("\(guest)は名簿にありません")
+}
+
+let guestPoint = findScore(name: guest) ?? 0
+print(guestPoint)
+
+let nameOf: [Int: String] = [
+    1: "電子太郎",
+    2: "電子花子",
+    3: "山田一郎",
+]
+func findName(number: Int) -> String? {
+    return nameOf[number]
+}
+print(findName(number: 2) ?? "いません") // 電子花子
+
+if let found = findName(number: 9) {
+    print("9番は \(found) です")
+} else {
+    print("9番は、いません")
+}
+// 9番は、いません
+
+func describe2(name: String) -> String {
+    if let score = scoreOf[name] {
+        return "\(name)は \(score) 点です"
+    } else {
+        return "\(name)は名簿にありません"
+    }
+}
+
+func callName(number: Int) -> String {
+    guard let found = nameOf[number] else {
+        return "\(number)番は、いません"
+    }
+    return "\(number)番は \(found) です"
+}
+print(callName(number: 3)) // 3番は 山田一郎 です
+print(callName(number: 9)) // 9番は、いません
+
+func judge(name: String) -> String {
+    guard let score = scoreOf[name] else {
+        return "名簿にありません"
+    }
+    if score >= 60 {
+        return "合格"
+    }
+    return "再テスト"
+}
+
+// week03 演習: judge(name:) のチェック
+//
+// 使い方
+//   1. 先に、授業メモの「演習」の関数 judge(name:) を、main.swift の一番下に書く
+//   2. このファイルの内容をすべてコピーして、main.swift の一番下（書いた関数の下）に貼り付ける
+//   3. ⌘R で実行する。最後の4行が全部 OK になれば完成
+
+check("演習 山田一郎は合格", judge(name: "山田一郎") == "合格")
+check("演習 電子花子は再テスト", judge(name: "電子花子") == "再テスト")
+check("演習 佐藤みなみは合格", judge(name: "佐藤みなみ") == "合格")
+check("演習 鈴木は名簿にありません", judge(name: "鈴木") == "名簿にありません")
