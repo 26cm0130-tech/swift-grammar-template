@@ -1,7 +1,9 @@
 # week04 構造体とクラス、値型と参照型
 
-> **氏名：** （自分の名前）
-> **最終更新：** YYYY-MM-DD
+> **氏名：** 三浦崇志
+> 
+> **最終更新：** 2026-12-07
+> 
 > **AI利用レベル：** 演習は 2（生成コード可・4点セット必須）
 > **リファレンス：** swift-grammar-code の `reference/04_structs_classes.md`
 
@@ -9,7 +11,20 @@
 
 ## 1. 教材コードで読めたこと（3行）
 
-（月曜に教材コードの「読む」と書かれている部分を読んで分かったことを、自分の言葉で3行。Java との違いに気づいたら、それも書く）
+```swift
+struct Student {
+    var name: String
+    var score: Int
+}
+let taro = Student(name: "電子太郎", score: 82)
+```
+struct Student でStudentというものを作る。
+
+中身の形式は　NameはStringで、ScoreはIntと決める。
+
+let taro = Student(name: "電子太郎", score: 82)
+
+でStudentに入れるTaroのデータはname scoreで固定されているし、形式もStringとInt。
 
 ## 2. 演習の記録（4点セット）
 
