@@ -79,15 +79,49 @@ let book = Book(title: "Swift入門", pages: 320)
 print("\(book.title)は\(book.pages) ページです") 
 
 
+
+
 struct CD {
     var title: String
     var nedan: Int
 }
-let CDs = [
+
+let TOKYO = [
     CD(title: "A", nedan: 1000),
     CD(title: "B", nedan: 2000)
-    ]
-for CD in CDs {
-    print("\(CD.title)は\(CD.nedan) 円です")
+]
+
+let INAKA = [
+    CD(title: "A", nedan: 1500),
+    CD(title: "B", nedan: 2500)
+]
+
+for cd in TOKYO {
+    print("TOKYOでは、\(cd.title)は\(cd.nedan) 円です")
 }
 
+for cd in INAKA {
+    print("INAKAでは、\(cd.title)は\(cd.nedan) 円です")
+}
+
+
+struct DVD {
+    var title: String
+    var nedan: Int
+}
+
+var DVD1 = DVD(title: "C", nedan: 1500)
+var DVD2 = DVD(title: "D", nedan: 2500)
+
+let TOKAI = [DVD1,DVD2]
+for DVD in TOKAI {
+    print("TOKAIでは、\(DVD.title)は\(DVD.nedan) 円です")
+}
+
+DVD1.nedan = 2200
+DVD2.nedan = 3300
+
+let KOTOU = [DVD1,DVD2]
+for DVD in KOTOU {
+    print("KOTOUでは、\(DVD.title)は\(DVD.nedan) 円です")
+}
