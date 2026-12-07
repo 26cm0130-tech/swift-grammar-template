@@ -18,13 +18,13 @@ struct Student {
 }
 let taro = Student(name: "電子太郎", score: 82)
 ```
-struct Student でStudentというものを作る。
+struct Student でStudentという設計図を作る。
 
-中身の形式は　NameはStringで、ScoreはIntと決める。
+その形式は　NameはStringで、ScoreはIntと決める。
 
 let taro = Student(name: "電子太郎", score: 82)
 
-でStudentに入れるTaroのデータはname scoreで固定されているし、形式もStringとInt。
+でStudentに基づいて作るTaroに入れるデータの名前はname scoreで固定されているし、形式もStringとInt。
 
 ## 2. 演習の記録（4点セット）
 
