@@ -91,19 +91,18 @@ let TOKYO = [
     CD(title: "B", nedan: 2000)
 ]
 
+for cd in TOKYO {
+    print("TOKYOでは、\(cd.title)は\(cd.nedan) 円です")
+}
+
 let INAKA = [
     CD(title: "A", nedan: 1500),
     CD(title: "B", nedan: 2500)
 ]
 
-for cd in TOKYO {
-    print("TOKYOでは、\(cd.title)は\(cd.nedan) 円です")
-}
-
 for cd in INAKA {
     print("INAKAでは、\(cd.title)は\(cd.nedan) 円です")
 }
-
 
 struct DVD {
     var title: String
@@ -114,14 +113,77 @@ var DVD1 = DVD(title: "C", nedan: 1500)
 var DVD2 = DVD(title: "D", nedan: 2500)
 
 let TOKAI = [DVD1,DVD2]
-for DVD in TOKAI {
-    print("TOKAIでは、\(DVD.title)は\(DVD.nedan) 円です")
+for dvd in TOKAI {
+    print("TOKAIでは、\(dvd.title)は\(dvd.nedan) 円です")
 }
 
 DVD1.nedan = 2200
 DVD2.nedan = 3300
 
 let KOTOU = [DVD1,DVD2]
-for DVD in KOTOU {
-    print("KOTOUでは、\(DVD.title)は\(DVD.nedan) 円です")
+for dvd in KOTOU {
+    print("KOTOUでは、\(dvd.title)は\(dvd.nedan) 円です")
 }
+
+class Card {
+    var name: String
+    var score: Int
+    init(name: String, score: Int) {
+        self.name = name
+        self.score = score
+    }
+}
+let card = Card(name: "電子太郎", score: 82)
+print("\(card.name)は \(card.score) 点です")   // 電子太郎は 82 点です
+
+var jiro = Student(name: "電子次郎", score: 58)
+jiro.score = 72
+print(jiro.score)
+
+let before = Student(name: "電子花子", score: 55)
+var after = before
+after.score = 75
+print(before.score)
+print(after.score)
+
+struct Drink {
+    var name: String
+    var price: Int
+}
+var tea = Drink(name: "お茶", price: 150)
+tea.price = 120
+print(tea.price)
+
+let coffee = Drink(name: "コーヒー", price: 200)
+var iceCoffee = coffee
+iceCoffee.name = "アイスコーヒー"
+print(coffee.name) // コーヒー
+print(iceCoffee.name) // アイスコーヒー
+
+let sameCard = card
+sameCard.score = 90
+print(card.score)
+
+class Room {
+    var name: String
+    var seats: Int
+    init(name: String, seats: Int) {
+        self.name = name
+        self.seats = seats
+    }
+}
+let room = Room(name: "301教室", seats: 40)
+let sameRoom = room
+sameRoom.seats = 42
+print(room.seats)
+
+class Club {
+    var name: String
+    var members: Int
+    init(name: String, members: Int) {
+        self.name = name
+        self.members = members
+    }
+}
+let club = Club(name: "軽音部", members: 12)
+print("\(club.name) は \(club.members) 人です")
