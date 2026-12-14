@@ -187,3 +187,4 @@ class Club {
 }
 let club = Club(name: "軽音部", members: 12)
 print("\(club.name) は \(club.members) 人です")
+
