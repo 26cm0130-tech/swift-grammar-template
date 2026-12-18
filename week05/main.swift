@@ -88,7 +88,101 @@ case .rainy: print("雨")
 }
 print(today)
 switch today {
-case .sunny: print("晴れ")
-case .cloudy: print("くもり")
-case .rainy: print("雨")
+case .sunny: print("晴天")
+case .cloudy: print("曇天")
+case .rainy: print("雨天")
 }
+
+
+struct Student {
+    var name: String
+    var score: Int
+}
+let taro = Student(name: "電子太郎", score: 82)
+print("\(taro.name)は \(taro.score) 点です")   // 電子太郎は 82 点です
+
+func judgeGrade(score: Int) -> Grade {
+    switch score {
+    case 80...100: return .good
+    case 60..<80: return .pass
+    default: return .fail
+    }
+}
+print(judgeGrade(score: 72))   // pass
+
+let score = 72
+print(score)
+switch score {
+case 80...100: print("よくできました")
+case 60..<80: print("合格です")
+default: print("再テストです")
+}
+
+let age = 8
+print(age) // 8
+switch age {
+case 0...5: print("無料")
+case 6...12: print("子ども料金") // 子ども料金
+default: print("大人料金")
+}
+
+let battery = 35
+print(battery) // 35
+switch battery {
+case 50...100: print("十分です")
+case 20..<50: print("少なくなっています") // 少なくなっています
+default: print("充電してください")
+}
+
+
+let result = judgeGrade(score: 91)
+print(result)
+switch result {
+case .good: print("よくできました")
+case .pass: print("合格です")
+case .fail: print("再テストです")
+}
+
+enum Ticket {
+    case free
+    case child
+    case adult
+}
+
+func judgeTicket(age: Int) -> Ticket {
+    switch age {
+    case 0...5: return .free
+    case 6...12: return .child
+    default: return .adult
+    }
+}
+
+print(judgeTicket(age: 30)) // adult
+
+enum Power {
+    case high
+    case middle
+    case low
+}
+
+func judgePower(battery: Int) -> Power {
+    switch battery {
+    case 50...100: return .high
+    case 20..<50: return .middle
+    default: return .low
+    }
+}
+
+print(judgePower(battery: 10)) // low
+
+let point = 95
+print(point)
+switch point {
+case 60...100: print("合格です")
+case 80...100: print("よくできました")
+default: print("再テストです")
+}
+
+print(judgeGrade(score: 80))
+print(judgeGrade(score: 79))
+print(judgeGrade(score: 59))
